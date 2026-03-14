@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0C0E">
+<title>OneTV — Guide d'installation</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0C0C0E !important;color:#F2EDE6 !important}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0C0C0E;--ink2:#111115;--paper:#F2EDE6;--paper2:#E8E2D8;
+  --orange:#FF4D00;--orange2:#FF7040;--muted:#7A7570;--muted2:#A8A098;
+  --border:rgba(242,237,230,.08);--border2:rgba(242,237,230,.15);
+}
+html{scroll-behavior:smooth;background:#0C0C0E}
+body{background:#0C0C0E;color:#F2EDE6;font-family:'Barlow',sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:stretch;justify-content:space-between;height:56px;border-bottom:1px solid var(--border2);background:rgba(12,12,14,.96);backdrop-filter:blur(16px);}
+.nav-brand{display:flex;align-items:center;padding:0 2rem;border-right:1px solid var(--border2);font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;}
+.nav-brand span{color:var(--orange)}
+.nav-back{display:flex;align-items:center;padding:0 2rem;color:var(--muted2);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .2s;border-right:1px solid var(--border2);}
+.nav-back:hover{color:var(--paper)}
+.nav-wa{display:flex;align-items:center;padding:0 2.5rem;background:var(--orange);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s;margin-left:auto;}
+.nav-wa:hover{background:var(--orange2)}
+.hero{padding:9rem 5rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;border-bottom:1px solid var(--border2);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(60deg,transparent,transparent 80px,rgba(255,77,0,.015) 80px,rgba(255,77,0,.015) 81px);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--orange)}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4rem,8vw,8rem);line-height:.88;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:1.5rem;}
+h1 em{color:var(--orange);font-style:italic;display:block;}
+.hero-desc{font-size:1rem;color:var(--muted2);line-height:1.8;font-weight:300;max-width:420px;margin-bottom:2.5rem;}
+.hero-right{display:flex;flex-direction:column;justify-content:center;gap:1.2rem;}
+.cred-box{background:var(--ink2);border:1px solid var(--border2);padding:2rem;position:relative;overflow:hidden;}
+.cred-box::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--orange);}
+.cred-label{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+.cred-value{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--paper);letter-spacing:.03em;}
+.cred-note{font-size:.72rem;color:var(--muted);margin-top:.3rem;font-weight:300;}
+.hero-apps{display:flex;gap:.8rem;flex-wrap:wrap;}
+.app-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border:1px solid var(--border2);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
+.app-pill span{color:var(--orange)}
+</style>
+<style>
+.sec-header{padding:3rem 5rem 2.5rem;border-bottom:1px solid var(--border2);display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-bottom:.8rem;}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;}
+h2 em{font-style:italic;color:var(--orange)}
+.sec-sub{font-size:.88rem;color:var(--muted2);line-height:1.75;font-weight:300;max-width:320px;}
+.device-section{border-bottom:1px solid var(--border2);}
+.device-header{display:grid;grid-template-columns:280px 1fr;border-bottom:1px solid var(--border2);background:var(--ink2);}
+.device-icon-block{padding:2.5rem;border-right:1px solid var(--border2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.device-ico{font-size:3.5rem;margin-bottom:.8rem;}
+.device-name{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;}
+.device-app{font-size:.7rem;color:var(--orange);font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem;}
+.device-info{padding:2rem 2.5rem;display:flex;flex-direction:column;justify-content:center;}
+.device-info p{font-size:.87rem;color:var(--muted2);line-height:1.75;font-weight:300;margin-bottom:1rem;}
+.app-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,77,0,.08);border:1px solid rgba(255,77,0,.25);padding:.4rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.step{padding:2.5rem;border-right:1px solid var(--border2);position:relative;transition:background .25s;}
+.step:last-child{border-right:none}
+.step:hover{background:#111115}
+.step::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.step:hover::after{transform:scaleX(1)}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;color:rgba(255,77,0,.2);line-height:1;margin-bottom:.8rem;}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem;}
+.step-desc{font-size:.8rem;color:var(--muted2);line-height:1.65;font-weight:300;}
+.step-code{display:inline-block;margin-top:.6rem;background:#080808;border:1px solid var(--border2);padding:.25rem .6rem;font-size:.72rem;font-family:monospace;color:var(--orange);}
+.tips{background:var(--ink2);border-bottom:1px solid var(--border2);}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+.tip{padding:2.5rem;border-right:1px solid var(--border2);transition:background .25s;}
+.tip:last-child{border-right:none}
+.tip:hover{background:#131316}
+.tip-ico{font-size:1.5rem;margin-bottom:1rem;}
+.tip-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem;}
+.tip-desc{font-size:.8rem;color:var(--muted2);line-height:1.65;font-weight:300;}
+.cta{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border2);min-height:40vh;}
+.cta-left{padding:5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border2);background:#0c0803;}
+.cta-right{padding:5rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;}
+.cta-left h2{margin-bottom:1rem;}
+.cta-left p{font-size:.9rem;color:var(--muted2);line-height:1.75;font-weight:300;max-width:360px;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .22s;border:none;}
+.btn-fill{background:var(--paper);color:var(--ink)}
+.btn-fill:hover{background:var(--orange);color:#fff;transform:translateY(-2px)}
+.btn-wa{background:#25D366;color:#fff;}
+.btn-wa:hover{background:#1aad52;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--paper2);border:1px solid var(--border2);}
+.btn-ghost:hover{border-color:var(--paper2);transform:translateY(-2px)}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding:2rem 5rem;background:var(--ink);}
+.f-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;}
+.f-logo span{color:var(--orange)}
+.f-copy{font-size:.68rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+.float-wa{position:fixed;bottom:1.8rem;right:1.8rem;z-index:9000;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45rem;text-decoration:none;transition:transform .2s;background:#25D366;box-shadow:0 4px 16px rgba(37,211,102,.4);}
+.float-wa:hover{transform:scale(1.12)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  nav .nav-back{display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 2rem 3rem;}
+  .sec-header{padding:3rem 2rem;flex-direction:column;align-items:flex-start;}
+  .device-header{grid-template-columns:1fr}
+  .device-icon-block{border-right:none;border-bottom:1px solid var(--border2);flex-direction:row;gap:1rem;text-align:left;}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--border2)}
+  .tips-grid{grid-template-columns:1fr}
+  .tip{border-right:none;border-bottom:1px solid var(--border2)}
+  .cta{grid-template-columns:1fr}
+  .cta-left{border-right:none;border-bottom:1px solid var(--border2);padding:3rem 2rem;}
+  .cta-right{padding:3rem 2rem;}
+  footer{padding:2rem;flex-direction:column;text-align:center;}
+}
+@media(max-width:600px){
+  .steps-grid{grid-template-columns:1fr}
+  .hero-apps{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">One<span>TV</span></div>
+  <a href="index.html" class="nav-back">← Retour au site</a>
+  <a href="https://wa.me/33669465233?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20pour%20l%27installation%20!" target="_blank" class="nav-wa">💬 Aide installation</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Guide officiel</div>
+    <h1>Installer<br><em>OneTV</em><br>en 5 min.</h1>
+    <p class="hero-desc">Vous avez reçu vos identifiants ? Suivez ce guide étape par étape pour regarder vos chaînes sur n'importe quel appareil.</p>
+    <div class="hero-apps">
+      <div class="app-pill"><span>📺</span> Smart TV</div>
+      <div class="app-pill"><span>🔥</span> Firestick</div>
+      <div class="app-pill"><span>📱</span> iPhone/iPad</div>
+      <div class="app-pill"><span>💻</span> PC/Mac</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="cred-box">
+      <div class="cred-label">Votre URL serveur</div>
+      <div class="cred-value">Fournie par OneTV</div>
+      <div class="cred-note">Reçue par WhatsApp après activation</div>
+    </div>
+    <div class="cred-box">
+      <div class="cred-label">Nom d'utilisateur</div>
+      <div class="cred-value">Fourni par OneTV</div>
+      <div class="cred-note">Identifiant unique à votre compte</div>
+    </div>
+    <div class="cred-box">
+      <div class="cred-label">Mot de passe</div>
+      <div class="cred-value">Fourni par OneTV</div>
+      <div class="cred-note">Ne partagez jamais vos identifiants</div>
+    </div>
+  </div>
+</section>
+
+<section class="device-section" id="smarttv">
+  <div class="device-header">
+    <div class="device-icon-block">
+      <div class="device-ico">📺</div>
+      <div>
+        <div class="device-name">Smart TV</div>
+        <div class="device-app">Samsung · LG · Sony</div>
+      </div>
+    </div>
+    <div class="device-info">
+      <p>L'application recommandée est <strong style="color:var(--paper)">IPTV Smarters Pro</strong> ou <strong style="color:var(--paper)">Smart IPTV</strong>, disponibles sur le store de votre TV. Elles supportent le format Xtream Codes pour une connexion en 3 clics.</p>
+      <div class="app-badge">📲 Téléchargez IPTV Smarters Pro sur votre Smart TV</div>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Télécharger l'app</div>
+      <div class="step-desc">Ouvrez le store de votre TV (Samsung Apps, LG Content Store) et cherchez <strong>IPTV Smarters Pro</strong>. Installez-la gratuitement.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Ouvrir & Ajouter</div>
+      <div class="step-desc">Lancez l'app → appuyez sur <strong>"Add User"</strong> → choisissez <strong>"Xtream Codes API"</strong>.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Entrer vos codes</div>
+      <div class="step-desc">Remplissez les 3 champs avec vos identifiants OneTV reçus par WhatsApp :<br>— URL du serveur<br>— Nom d'utilisateur<br>— Mot de passe</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Profiter !</div>
+      <div class="step-desc">Appuyez sur <strong>"Add User"</strong>. Vos chaînes se chargent automatiquement. Accédez à Live TV, Films et Séries.</div>
+    </div>
+  </div>
+</section>
+<section class="device-section" id="firestick">
+  <div class="device-header">
+    <div class="device-icon-block">
+      <div class="device-ico">🔥</div>
+      <div>
+        <div class="device-name">Firestick</div>
+        <div class="device-app">Fire TV · Android TV · Box</div>
+      </div>
+    </div>
+    <div class="device-info">
+      <p>Sur Firestick et boîtier Android, installez d'abord <strong style="color:var(--paper)">Downloader</strong> depuis l'Amazon Store. Cette app vous permettra d'installer le player IPTV en entrant un simple code. Vos identifiants vous seront envoyés par <strong style="color:var(--paper)">WhatsApp</strong> après activation.</p>
+      <div class="app-badge">📲 Étape 1 — Installez Downloader sur l'Amazon Store</div>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Installer Downloader</div>
+      <div class="step-desc">Sur votre Firestick, ouvrez l'<strong>Amazon Store</strong> → cherchez <strong>"Downloader"</strong> → installez l'application gratuitement.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Entrer le code</div>
+      <div class="step-desc">Ouvrez <strong>Downloader</strong> → dans la barre de recherche, tapez le code :<br><span class="step-code" style="font-size:1.1rem;padding:.4rem 1rem;color:var(--orange);font-weight:900;">507234</span><br>Appuyez sur <strong>"Go"</strong>.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Installer le player</div>
+      <div class="step-desc">Downloader télécharge automatiquement le player IPTV. Suivez les instructions à l'écran pour l'installer. Autorisez l'installation si demandé.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Entrer vos codes</div>
+      <div class="step-desc">Ouvrez le player installé → entrez les identifiants reçus par <strong>WhatsApp</strong> de la part de OneTV. Vos chaînes se chargent immédiatement ! 🎉</div>
+    </div>
+  </div>
+</section>
+
+<section class="device-section" id="iphone">
+  <div class="device-header">
+    <div class="device-icon-block">
+      <div class="device-ico">📱</div>
+      <div>
+        <div class="device-name">iPhone / iPad</div>
+        <div class="device-app">iOS · iPadOS</div>
+      </div>
+    </div>
+    <div class="device-info">
+      <p>Sur iPhone, l'app recommandée est <strong style="color:var(--paper)">GSE Smart IPTV</strong> ou <strong style="color:var(--paper)">IPTV Smarters Pro</strong>, disponibles sur l'App Store. Elles sont compatibles avec le format Xtream Codes.</p>
+      <div class="app-badge">📲 Disponible sur l'App Store — Gratuit</div>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">App Store</div>
+      <div class="step-desc">Ouvrez l'App Store → cherchez <strong>GSE Smart IPTV</strong> ou <strong>IPTV Smarters Pro</strong> → installez l'application.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Ajouter une liste</div>
+      <div class="step-desc">Dans l'app → <strong>"Remote Playlists"</strong> → appuyez sur <strong>"+"</strong> → choisissez <strong>"Xtream Code Login"</strong>.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Vos identifiants</div>
+      <div class="step-desc">Copiez-collez depuis WhatsApp :<br>— L'URL du serveur<br>— Votre nom d'utilisateur<br>— Votre mot de passe</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Regarder</div>
+      <div class="step-desc">Appuyez <strong>"Load"</strong>. Vos chaînes apparaissent en quelques secondes. Profitez sur iPhone, iPad ou AirPlay sur votre TV.</div>
+    </div>
+  </div>
+</section>
+<section class="device-section" id="pc">
+  <div class="device-header">
+    <div class="device-icon-block">
+      <div class="device-ico">💻</div>
+      <div>
+        <div class="device-name">PC / Mac</div>
+        <div class="device-app">Windows · macOS</div>
+      </div>
+    </div>
+    <div class="device-info">
+      <p>Sur ordinateur, <strong style="color:var(--paper)">VLC Media Player</strong> est la solution la plus simple — gratuit, disponible sur tous les OS. Pour une meilleure interface, utilisez <strong style="color:var(--paper)">Kodi</strong> avec le plugin PVR IPTV.</p>
+      <div class="app-badge">📲 VLC — Gratuit sur vlc.videolan.org</div>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Installer VLC</div>
+      <div class="step-desc">Téléchargez <strong>VLC</strong> sur <strong>vlc.videolan.org</strong> si ce n'est pas déjà fait. C'est gratuit et disponible sur Windows et Mac.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Ouvrir un flux</div>
+      <div class="step-desc">Dans VLC → menu <strong>"Média"</strong> → <strong>"Ouvrir un flux réseau"</strong> (ou Ctrl+N sur Windows, Cmd+N sur Mac).</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Coller l'URL</div>
+      <div class="step-desc">Entrez l'URL complète fournie par OneTV avec vos identifiants intégrés. Format :<br><span class="step-code">http://url/get.php?user=XXX&password=YYY</span></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Lire</div>
+      <div class="step-desc">Cliquez <strong>"Lire"</strong>. La chaîne démarre immédiatement. Pour charger toutes vos chaînes, demandez votre fichier M3U à OneTV.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tips">
+  <div class="sec-header">
+    <div>
+      <div class="sec-num">Conseils</div>
+      <h2>Pour une<br><em>Expérience Optimale</em></h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip reveal">
+      <div class="tip-ico">📶</div>
+      <div class="tip-title">Connexion recommandée</div>
+      <div class="tip-desc">Minimum 10 Mbps pour la HD, 20 Mbps pour le Full HD et 30 Mbps pour la 4K Ultra HD. Privilégiez le Wi-Fi ou l'Ethernet pour plus de stabilité.</div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-ico">🔄</div>
+      <div class="tip-title">En cas de buffering</div>
+      <div class="tip-desc">Redémarrez l'application, vérifiez votre connexion internet, ou changez de serveur dans les paramètres de l'app. Contactez-nous si le problème persiste.</div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-ico">🔒</div>
+      <div class="tip-title">Sécurité de vos codes</div>
+      <div class="tip-desc">Ne partagez jamais vos identifiants. Chaque compte est limité à 1 connexion simultanée. Un partage peut entraîner la suspension de votre accès.</div>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="cta-left">
+    <div class="sec-num">Besoin d'aide ?</div>
+    <h2>On est là<br><em>24h/24</em></h2>
+    <p>Une question sur l'installation ? Un problème technique ? Notre support répond en moins de 15 minutes via WhatsApp ou Snapchat.</p>
+  </div>
+  <div class="cta-right">
+    <a href="https://wa.me/33669465233?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20pour%20installer%20OneTV%20!" target="_blank" class="btn btn-wa">💬 Aide sur WhatsApp</a>
+    <a href="https://www.snapchat.com/add/OneTV59200" target="_blank" class="btn" style="background:#FFFC00;color:#000;">👻 OneTV59200 sur Snap</a>
+    <a href="index.html" class="btn btn-ghost">← Retour au site principal</a>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">One<span>TV</span></div>
+  <div class="f-copy">© 2025 OneTV — Guide d'installation officiel</div>
+</footer>
+
+<a href="https://wa.me/33669465233?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20pour%20l%27installation%20!" target="_blank" class="float-wa">💬</a>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

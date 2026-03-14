@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0C0E">
+<title>OneTV — Streaming Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0C0C0E !important;background-color:#0C0C0E !important;color:#F2EDE6 !important}
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0C0C0E;
+  --ink2:#111115;
+  --paper:#F2EDE6;
+  --paper2:#E8E2D8;
+  --orange:#FF4D00;
+  --orange2:#FF7040;
+  --muted:#7A7570;
+  --muted2:#A8A098;
+  --border:rgba(242,237,230,.08);
+  --border2:rgba(242,237,230,.15);
+}
+html{scroll-behavior:smooth;background:#0C0C0E}
+body{background:#0C0C0E;color:#F2EDE6;font-family:'Barlow',sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+.cursor-dot{width:8px;height:8px;background:var(--paper);border-radius:50%;position:fixed;transform:translate(-50%,-50%);transition:transform .1s;pointer-events:none;z-index:99999;}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(242,237,230,.6);border-radius:50%;position:fixed;transform:translate(-50%,-50%);transition:all .18s ease;pointer-events:none;z-index:99999;}
+@media(hover:none){.cursor-dot,.cursor-ring{display:none!important}}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:stretch;justify-content:space-between;height:56px;border-bottom:1px solid var(--border2);background:rgba(12,12,14,.96);backdrop-filter:blur(16px);}
+.nav-brand{display:flex;align-items:center;padding:0 2rem;border-right:1px solid var(--border2);font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;}
+.nav-brand span{color:var(--orange)}
+.nav-links{display:flex;align-items:center;padding:0 2rem;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted2);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--paper)}
+.nav-snap{color:#FFFC00 !important;font-weight:700 !important}
+.nav-cta{display:flex;align-items:center;padding:0 2.5rem;background:var(--orange);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-left:1px solid var(--border2);transition:background .2s;cursor:pointer;}
+.nav-cta:hover{background:var(--orange2)}
+.live-bar{position:fixed;top:56px;left:0;right:0;z-index:199;height:32px;display:flex;align-items:center;gap:3rem;padding:0 2rem;background:rgba(12,12,14,.98);border-bottom:1px solid var(--border2);font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;}
+.live-pill{display:flex;align-items:center;gap:.5rem;color:#22dd77}
+.live-blink{width:6px;height:6px;background:#22dd77;border-radius:50%;box-shadow:0 0 6px #22dd77;animation:blink 1.3s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.lc{color:var(--muted2);display:flex;align-items:center;gap:.4rem}
+.lc strong{color:var(--paper);font-size:.74rem}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:88px;position:relative;overflow:hidden;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 5rem;border-right:1px solid var(--border2);position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:2.5rem;animation:fadeIn .6s ease both;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--orange)}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(5rem,10vw,10rem);line-height:.88;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;animation:slideRight .7s .1s ease both;}
+h1 .line2{-webkit-text-stroke:1px var(--paper);color:transparent;display:block;}
+h1 .line3{color:var(--orange);display:block;font-style:italic}
+.hero-desc{margin-top:2.5rem;font-size:1rem;color:var(--muted2);max-width:380px;line-height:1.75;font-weight:300;animation:fadeIn .7s .3s ease both;}
+.hero-actions{display:flex;gap:1rem;margin-top:3rem;animation:fadeIn .7s .4s ease both;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 2rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .22s;border:none;}
+.btn-fill{background:var(--paper);color:var(--ink)}
+.btn-fill:hover{background:var(--orange);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--paper2);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--paper2);background:rgba(242,237,230,.05);transform:translateY(-2px)}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg-text{position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:28vw;font-weight:900;color:rgba(242,237,230,.024);text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;animation:bgSpin 40s linear infinite;}
+@keyframes bgSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;width:100%;height:100%;background:var(--border2);position:relative;z-index:2;}
+.stat-block{background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem;transition:background .3s;}
+.stat-block:hover{background:#131316}
+.stat-block.accent{background:#140a04}
+.stat-block.accent:hover{background:#1a0e06}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3.5rem,6vw,5.5rem);font-weight:900;line-height:.9;letter-spacing:-.02em;color:var(--paper);}
+.stat-num .unit{color:var(--orange);font-style:italic}
+.stat-label{font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.8rem;}
+.ticker-wrap{border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);overflow:hidden;padding:.9rem 0;background:var(--ink2);}
+.ticker-track{display:flex;gap:4rem;width:max-content;animation:ticker 28s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{white-space:nowrap;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.6rem;}
+.tick::before{content:'—';color:var(--orange);font-size:.7rem}
+.features{border-bottom:1px solid var(--border2)}
+.features-header{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border2);}
+.features-header-left{padding:4rem 5rem;border-right:1px solid var(--border2);}
+.features-header-right{padding:4rem 4rem;display:flex;flex-direction:column;justify-content:flex-end;}
+.section-num{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-bottom:1rem;}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,5vw,5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;}
+h2 em{font-style:italic;color:var(--orange)}
+.section-body{font-size:.92rem;color:var(--muted2);line-height:1.8;font-weight:300;max-width:400px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border2);}
+.feat-item{padding:2.5rem;border-right:1px solid var(--border2);transition:background .25s;position:relative;overflow:hidden;}
+.feat-item:last-child{border-right:none}
+.feat-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.feat-item:hover{background:#111115}
+.feat-item:hover::after{transform:scaleX(1)}
+.feat-ico{font-size:1.5rem;margin-bottom:1.2rem}
+.feat-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem;}
+.feat-desc{font-size:.8rem;color:var(--muted2);line-height:1.65;font-weight:300}
+.pricing{border-bottom:1px solid var(--border2)}
+.pricing-header{padding:4rem 5rem;border-bottom:1px solid var(--border2);display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;}
+.plan{padding:3.5rem;border-right:1px solid var(--border2);position:relative;overflow:hidden;transition:background .25s;}
+.plan:last-child{border-right:none}
+.plan:hover{background:#111115}
+.plan.hero-plan{background:#0f0a04;border-right:none;}
+.plan.hero-plan:hover{background:#140d06}
+.plan-flag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:var(--orange);padding:.25rem .7rem;margin-bottom:1.5rem;}
+.plan-name{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted2);margin-bottom:2rem;}
+.plan.hero-plan .plan-name{color:var(--paper)}
+.plan-price-row{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.4rem;}
+.p-cur{font-size:1.4rem;font-weight:700;color:var(--muted);align-self:flex-start;margin-top:.6rem}
+.p-amt{font-family:'Barlow Condensed',sans-serif;font-size:7rem;font-weight:900;line-height:.85;color:var(--paper);}
+.plan.hero-plan .p-amt{color:var(--orange)}
+.p-note{font-size:.72rem;color:var(--muted);margin-bottom:2.5rem;font-weight:300}
+.plan-sep{width:100%;height:1px;background:var(--border2);margin:2rem 0;}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:3rem}
+.plan-list li{font-size:.84rem;color:var(--muted2);font-weight:300;display:flex;align-items:center;gap:.7rem;}
+.plan-list li::before{content:'';width:14px;height:1px;background:var(--orange);flex-shrink:0;}
+.plan-list li.off{opacity:.3}
+.plan-list li.off::before{background:var(--muted)}
+.plan-btn{display:block;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.9rem;cursor:pointer;transition:all .22s;border:1px solid var(--border2);color:var(--paper);background:transparent;text-decoration:none;}
+.plan-btn:hover{border-color:var(--paper);background:rgba(242,237,230,.06)}
+.plan.hero-plan .plan-btn{background:var(--orange);border-color:var(--orange);color:#fff}
+.plan.hero-plan .plan-btn:hover{background:var(--orange2)}
+.reseller{border-bottom:1px solid var(--border2);background:var(--ink2)}
+.reseller-inner{display:grid;grid-template-columns:1fr 1fr;}
+.reseller-left{padding:5rem;border-right:1px solid var(--border2);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#0e0900,#0c0800);position:relative;overflow:hidden;}
+.reseller-left::before{content:'€';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:22rem;font-weight:900;color:rgba(255,77,0,.04);line-height:1;pointer-events:none;user-select:none;}
+.reseller-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;}
+.reseller-tag::before{content:'';width:20px;height:1px;background:var(--orange)}
+.reseller-left h2{margin-bottom:1.2rem}
+.reseller-left p{font-size:.9rem;color:var(--muted2);line-height:1.8;font-weight:300;max-width:400px;margin-bottom:2.5rem}
+.reseller-perks{display:flex;flex-direction:column;gap:.9rem;margin-bottom:3rem}
+.reseller-perk{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;border:1px solid var(--border2);transition:border-color .25s,background .25s;}
+.reseller-perk:hover{border-color:rgba(255,77,0,.4);background:rgba(255,77,0,.04)}
+.perk-ico{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.perk-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.25rem}
+.perk-desc{font-size:.78rem;color:var(--muted2);font-weight:300;line-height:1.6}
+.reseller-right{padding:5rem;display:flex;flex-direction:column;justify-content:center;background:#080806;}
+.reseller-right h3{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem;}
+.reseller-right .sub{font-size:.85rem;color:var(--muted2);font-weight:300;line-height:1.7;margin-bottom:2.5rem}
+.reseller-steps{display:flex;flex-direction:column;gap:0;margin-bottom:3rem}
+.rstep{display:flex;align-items:flex-start;gap:1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--border2);}
+.rstep:first-child{border-top:1px solid var(--border2)}
+.rstep-num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(255,77,0,.25);line-height:1;flex-shrink:0;width:3rem;}
+.rstep-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.2rem}
+.rstep-desc{font-size:.78rem;color:var(--muted2);font-weight:300;line-height:1.5}
+.reseller-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding:2rem;border:1px solid rgba(255,77,0,.3);background:rgba(255,77,0,.04);}
+.rc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.rc-sub{font-size:.76rem;color:var(--muted2);margin-top:.2rem;font-weight:300}
+.rc-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 2rem;background:#2CA5E0;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .22s;border:none;white-space:nowrap;box-shadow:0 4px 20px rgba(44,165,224,.3);}
+.rc-btn:hover{background:#1a8fc4;transform:translateY(-1px)}
+.testimonials{border-bottom:1px solid var(--border2)}
+.testi-header{padding:4rem 5rem;border-bottom:1px solid var(--border2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.testi-item{padding:2.5rem;border-right:1px solid var(--border2);transition:background .25s;}
+.testi-item:last-child{border-right:none}
+.testi-item:hover{background:#111115}
+.testi-stars{color:var(--orange);font-size:.8rem;letter-spacing:.12em;margin-bottom:1.5rem}
+.testi-quote{font-size:.9rem;line-height:1.8;color:var(--muted2);font-weight:300;margin-bottom:2rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.tav{width:36px;height:36px;background:linear-gradient(135deg,var(--orange),#7a2000);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:.78rem;color:#fff;}
+.tan{font-weight:600;font-size:.82rem}
+.tal{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+.faq{border-bottom:1px solid var(--border2)}
+.faq-header{display:grid;grid-template-columns:1fr 2fr;border-bottom:1px solid var(--border2);}
+.faq-header-left{padding:4rem 5rem;border-right:1px solid var(--border2)}
+.faq-header-right{padding:4rem}
+.faq-item{border-bottom:1px solid var(--border2)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;gap:1rem;user-select:none;}
+.faq-q:hover{color:var(--orange)}
+.faq-icon{color:var(--orange);font-size:1rem;transition:transform .3s;flex-shrink:0}
+.faq-a{display:none;padding:0 5rem 1.4rem;font-size:.87rem;color:var(--muted2);line-height:1.75;font-weight:300;}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.cta-section{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border2);min-height:50vh;}
+.cta-left{padding:5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border2);background:#0c0803;}
+.cta-right{padding:5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem;background:#080808;}
+.cta-left h2{margin-bottom:1.5rem}
+.cta-left p{font-size:.92rem;color:var(--muted2);font-weight:300;line-height:1.75;max-width:380px}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding:2rem 5rem;border-top:1px solid var(--border2);background:var(--ink);}
+.f-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;}
+.f-logo span{color:var(--orange)}
+.f-links{display:flex;gap:2rem;list-style:none}
+.f-links a{text-decoration:none;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.f-links a:hover{color:var(--paper)}
+.f-copy{font-size:.68rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){
+  nav .nav-links{display:none}
+  .hero{grid-template-columns:1fr;background:#0C0C0E}
+  .hero-right{display:none}
+  .hero-left{padding:4rem 2rem;background:#0C0C0E}
+  .features-header{grid-template-columns:1fr}
+  .features-header-left,.features-header-right{padding:3rem 2rem}
+  .features-header-left{border-right:none;border-bottom:1px solid var(--border2)}
+  .feat-grid{grid-template-columns:1fr}
+  .feat-item{border-right:none;border-bottom:1px solid var(--border2)}
+  .pricing-header{padding:3rem 2rem;flex-direction:column;align-items:flex-start}
+  .pricing-grid{grid-template-columns:1fr}
+  .plan{border-right:none;border-bottom:1px solid var(--border2)}
+  .testi-header{padding:3rem 2rem}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-item{border-right:none;border-bottom:1px solid var(--border2)}
+  .faq-header{grid-template-columns:1fr}
+  .faq-header-left{border-right:none;border-bottom:1px solid var(--border2);padding:3rem 2rem}
+  .faq-header-right{padding:3rem 2rem}
+  .faq-q{padding:1.2rem 2rem}
+  .faq-a{padding:0 2rem 1.2rem}
+  .cta-section{grid-template-columns:1fr}
+  .cta-left{border-right:none;border-bottom:1px solid var(--border2);padding:3rem 2rem}
+  .cta-right{padding:3rem 2rem}
+  footer{padding:2rem;flex-direction:column;text-align:center;background:#0C0C0E}
+  .live-bar{gap:.8rem;padding:0 .8rem;font-size:.58rem;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
+  nav{padding:0;background:#0C0C0E}
+  .nav-brand{padding:0 1.2rem}
+  .pbox{background:#111115}
+  .p-header,.p-body{padding:1.5rem}
+  section{background:#0C0C0E}
+  .features{background:#111115}
+  .pricing{background:#0C0C0E}
+  .testimonials{background:#111115}
+  .faq{background:#0C0C0E}
+  .reseller{background:#111115}
+  .reseller-left{background:#0e0900}
+  .reseller-right{background:#080806}
+  .reseller-inner{grid-template-columns:1fr}
+  .reseller-left,.reseller-right{padding:3rem 2rem}
+  .reseller-left{border-right:none;border-bottom:1px solid var(--border2)}
+  .reseller-cta{flex-direction:column;align-items:flex-start}
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#popup{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:1rem;}
+.pb{position:absolute;inset:0;background:rgba(0,0,0,.87);backdrop-filter:blur(12px)}
+.pbox{position:relative;z-index:1;background:var(--ink2);border:1px solid var(--border2);max-width:500px;width:100%;animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.p-header{padding:2.5rem 2.5rem 2rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:flex-start;}
+.p-tag{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.p-tag::before{content:'';width:16px;height:1px;background:var(--orange)}
+.p-title{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.01em;}
+.p-title em{color:var(--orange);font-style:italic}
+.p-close{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;transition:color .2s;padding:.2rem}
+.p-close:hover{color:var(--paper)}
+.p-body{padding:2rem 2.5rem}
+.p-sub{font-size:.87rem;color:var(--muted2);line-height:1.7;font-weight:300;margin-bottom:1.8rem}
+.p-timer{display:flex;gap:.6rem;margin-bottom:2rem}
+.ptb{flex:1;border:1px solid var(--border2);padding:.8rem;text-align:center}
+.ptn{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:900;color:var(--orange);line-height:1;}
+.ptl{font-size:.56rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:.3rem}
+.p-cta{display:block;width:100%;padding:1rem 2rem;background:var(--orange);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background .2s;cursor:pointer;border:none;margin-bottom:.8rem;}
+.p-cta:hover{background:var(--orange2)}
+.p-skip{display:block;width:100%;text-align:center;font-size:.72rem;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Barlow',sans-serif;transition:color .2s;letter-spacing:.04em;}
+.p-skip:hover{color:var(--muted2)}
+#modal{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:1rem;}
+.mbox{position:relative;z-index:1;background:var(--ink2);border:1px solid var(--border2);max-width:500px;width:100%;animation:popIn .3s ease both;}
+.m-header{padding:2rem 2.5rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center}
+.m-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.m-plan{color:var(--orange);font-style:italic}
+.m-close{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;transition:color .2s}
+.m-close:hover{color:var(--paper)}
+.m-body{padding:2rem 2.5rem}
+.fl{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem}
+.fi{width:100%;background:#080808;border:1px solid var(--border2);padding:.8rem 1rem;color:var(--paper);font-size:.9rem;outline:none;transition:border .2s;font-family:'Barlow',sans-serif;margin-bottom:1rem;}
+.fi:focus{border-color:var(--orange)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem}
+.pay-opt{border:1px solid var(--border2);padding:.9rem;text-align:center;cursor:pointer;transition:all .2s;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);}
+.pay-opt:hover{color:var(--paper)}
+.pay-opt.on{border-color:var(--orange);background:rgba(255,77,0,.08);color:var(--orange)}
+.err{display:none;font-size:.76rem;color:#e04040;padding:.5rem .8rem;background:rgba(224,64,64,.07);border:1px solid rgba(224,64,64,.18);margin-bottom:.8rem}
+.m-submit{width:100%;padding:1rem;background:var(--orange);color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.5rem;}
+.m-submit:hover{background:var(--orange2)}
+.m-note{text-align:center;font-size:.66rem;color:var(--muted);margin-top:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.step2-inner{padding:3rem 2.5rem;text-align:center}
+.s2-icon{font-size:2.5rem;margin-bottom:1rem}
+.s2-title{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem}
+.s2-sub{font-size:.85rem;color:var(--muted2);line-height:1.7;margin-bottom:2rem;font-weight:300}
+.s2-back{display:block;width:100%;margin-top:.8rem;padding:.8rem;background:none;border:1px solid var(--border2);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border .2s}
+.s2-back:hover{border-color:var(--muted)}
+.float-wa,.float-snap{position:fixed;right:1.8rem;z-index:9000;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45rem;text-decoration:none;transition:transform .2s;cursor:pointer;}
+.float-wa{bottom:1.8rem;background:#25D366;box-shadow:0 4px 16px rgba(37,211,102,.4)}
+.float-snap{bottom:6rem;background:#FFFC00;box-shadow:0 4px 16px rgba(255,252,0,.35)}
+.float-wa:hover,.float-snap:hover{transform:scale(1.12)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cd"></div>
+<div class="cursor-ring" id="cr"></div>
+<div id="popup" style="display:flex">
+  <div class="pb" onclick="closePopup()"></div>
+  <div class="pbox">
+    <div class="p-header">
+      <div>
+        <div class="p-tag">Offre exclusive</div>
+        <div class="p-title">Essai<br><em>Gratuit</em><br>24h</div>
+      </div>
+      <button class="p-close" onclick="closePopup()">✕</button>
+    </div>
+    <div class="p-body">
+      <p class="p-sub">Testez OneTV Premium sans engagement et sans carte bancaire. 10 000+ chaînes, 4K Ultra HD — tout ça gratuitement pendant 24h.</p>
+      <div class="p-timer">
+        <div class="ptb"><div class="ptn" id="t-h">23</div><div class="ptl">Heures</div></div>
+        <div class="ptb"><div class="ptn" id="t-m">59</div><div class="ptl">Min</div></div>
+        <div class="ptb"><div class="ptn" id="t-s">51</div><div class="ptl">Sec</div></div>
+      </div>
+      <a href="https://wa.me/33669465233?text=Bonjour%20OneTV%2C%20je%20veux%20mon%20essai%20gratuit%2024h%20!" target="_blank" class="p-cta" onclick="closePopup()">→ Réclamer l'essai gratuit</a>
+      <button class="p-skip" onclick="closePopup()">Passer — je m'abonne directement</button>
+    </div>
+  </div>
+</div>
+<nav>
+  <div class="nav-brand">One<span>TV</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Service</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#reseller">Revendeur</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://www.snapchat.com/add/OneTV59200" target="_blank" class="nav-snap">👻 Snap</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Commander →</a>
+</nav>
+<div class="live-bar">
+  <div class="live-pill"><div class="live-blink"></div>Live</div>
+  <div class="lc">👥 <strong id="liveViewers">248</strong> clients actifs</div>
+  <div class="lc">📦 <strong id="liveOrders">9</strong> commandes aujourd'hui</div>
+  <div class="lc">📺 <strong>10 000+</strong> chaînes · <strong>40 000+</strong> films · <strong>2 000+</strong> séries</div>
+</div>
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-tag">Service IPTV Premium</div>
+    <h1>Stream<span class="line2">Sans</span><span class="line3">Limite.</span></h1>
+    <p class="hero-desc">10 000+ chaînes, 40 000+ films et 2 000+ séries en 4K Ultra HD. Sur tous vos appareils, partout dans le monde, sans interruption.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn btn-fill">→ Voir les offres</a>
+      <a href="https://wa.me/33669465233?text=Essai%20gratuit%2024h%20!" target="_blank" class="btn btn-ghost">Essai gratuit 24h</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">TV</div>
+    <div class="hero-stats-grid">
+      <div class="stat-block"><div class="stat-num">10<span class="unit">K+</span></div><div class="stat-label">Chaînes live</div></div>
+      <div class="stat-block accent"><div class="stat-num">42<span class="unit">K+</span></div><div class="stat-label">Films & séries</div></div>
+      <div class="stat-block accent"><div class="stat-num">99<span class="unit">%</span></div><div class="stat-label">Uptime garanti</div></div>
+      <div class="stat-block"><div class="stat-num">4<span class="unit">K</span></div><div class="stat-label">Ultra HD</div></div>
+    </div>
+  </div>
+</section>
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="tick">TF1</span><span class="tick">Canal+</span><span class="tick">beIN Sports</span><span class="tick">RMC Sport</span><span class="tick">HBO</span><span class="tick">Disney+</span><span class="tick">Al Jazeera</span><span class="tick">ESPN</span><span class="tick">BBC</span><span class="tick">Sky Sports</span><span class="tick">Eurosport</span><span class="tick">M6</span><span class="tick">Arte</span><span class="tick">Fox</span><span class="tick">MTV</span><span class="tick">Cartoon Network</span><span class="tick">Discovery</span><span class="tick">Nat Geo</span><span class="tick">Prime Video</span>
+    <span class="tick">TF1</span><span class="tick">Canal+</span><span class="tick">beIN Sports</span><span class="tick">RMC Sport</span><span class="tick">HBO</span><span class="tick">Disney+</span><span class="tick">Al Jazeera</span><span class="tick">ESPN</span><span class="tick">BBC</span><span class="tick">Sky Sports</span><span class="tick">Eurosport</span><span class="tick">M6</span><span class="tick">Arte</span><span class="tick">Fox</span><span class="tick">MTV</span><span class="tick">Cartoon Network</span><span class="tick">Discovery</span><span class="tick">Nat Geo</span><span class="tick">Prime Video</span>
+  </div>
+</div>
+<section class="features" id="features">
+  <div class="features-header">
+    <div class="features-header-left">
+      <div class="section-num">01 — Notre service</div>
+      <h2>Sans<br><em>Compromis</em></h2>
+    </div>
+    <div class="features-header-right">
+      <p class="section-body">Infrastructure haute performance, support humain disponible 24h/24. OneTV n'est pas un simple revendeur — c'est une expérience premium de bout en bout.</p>
+    </div>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-item reveal"><div class="feat-ico">📺</div><div class="feat-title">10 000+ Chaînes</div><div class="feat-desc">France, Maghreb, Afrique, USA, UK. Toutes les chaînes mondiales accessibles instantanément.</div></div>
+    <div class="feat-item reveal"><div class="feat-ico">⚡</div><div class="feat-title">4K Ultra HD</div><div class="feat-desc">Image cristalline. Serveurs dédiés pour un flux stable sans freeze ni buffering.</div></div>
+    <div class="feat-item reveal"><div class="feat-ico">🎬</div><div class="feat-title">VOD & Replay</div><div class="feat-desc">40 000+ films et 2 000+ séries à la demande. Replay des 7 derniers jours inclus.</div></div>
+    <div class="feat-item reveal"><div class="feat-ico">📱</div><div class="feat-title">Multi-Appareils</div><div class="feat-desc">Smart TV, Firestick, Android, iOS, PC, MAG — un seul abonnement, tous vos écrans.</div></div>
+    <div class="feat-item reveal"><div class="feat-ico">🛡️</div><div class="feat-title">Support 24/7</div><div class="feat-desc">WhatsApp ou Snapchat. Réponse garantie en moins de 15 minutes, à toute heure.</div></div>
+    <div class="feat-item reveal"><div class="feat-ico">🎁</div><div class="feat-title">Essai Gratuit</div><div class="feat-desc">24 heures d'essai sans carte bancaire ni engagement. Testez avant de vous abonner.</div></div>
+  </div>
+</section>
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div>
+      <div class="section-num">02 — Abonnements</div>
+      <h2>Choisissez<br><em>Votre Offre</em></h2>
+    </div>
+    <p class="section-body" style="max-width:360px">Deux formules sans engagement caché. Accès activé en moins de 5 minutes après votre paiement.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan reveal">
+      <div class="plan-name">Semestre</div>
+      <div class="plan-price-row"><span class="p-cur">€</span><span class="p-amt">30</span></div>
+      <div class="p-note">6 mois — soit 5 €/mois</div>
+      <div class="plan-sep"></div>
+      <ul class="plan-list">
+        <li>1 connexion simultanée</li>
+        <li>10 000+ chaînes live</li>
+        <li>Qualité 4K Ultra HD</li>
+        <li>40 000+ films & 2 000+ séries</li>
+        <li>Replay 7 jours</li>
+        <li>Support prioritaire 24/7</li>
+      </ul>
+      <button class="plan-btn" onclick="openOrder('Semestre — 6 mois','30')">Commander le Semestre →</button>
+    </div>
+    <div class="plan hero-plan reveal">
+      <div class="plan-flag">Meilleure offre</div>
+      <div class="plan-name">Annuel</div>
+      <div class="plan-price-row"><span class="p-cur">€</span><span class="p-amt">50</span></div>
+      <div class="p-note">12 mois — soit 4,16 €/mois · économisez 50%</div>
+      <div class="plan-sep"></div>
+      <ul class="plan-list">
+        <li>1 connexion simultanée</li>
+        <li>10 000+ chaînes live</li>
+        <li>Qualité 4K Ultra HD</li>
+        <li>40 000+ films & 2 000+ séries</li>
+        <li>Replay 7 jours</li>
+        <li>Support VIP 24/7</li>
+      </ul>
+      <button class="plan-btn" onclick="openOrder('Annuel — 12 mois','50')">Commander l'Annuel →</button>
+    </div>
+  </div>
+</section>
+<section class="reseller" id="reseller">
+  <div class="reseller-inner">
+    <div class="reseller-left">
+      <div class="reseller-tag">Opportunité business</div>
+      <h2>Devenez<br><em>Revendeur</em></h2>
+      <p>Lancez votre propre activité IPTV sous votre compte. Gros bénéfices, zéro stock, formation complète incluse. Vous vendez, on gère le reste.</p>
+      <div class="reseller-perks">
+        <div class="reseller-perk reveal"><div class="perk-ico">💰</div><div><div class="perk-title">Marges élevées</div><div class="perk-desc">Achetez au prix revendeur, fixez vos propres tarifs. Les bénéfices sont entièrement pour vous.</div></div></div>
+        <div class="reseller-perk reveal"><div class="perk-ico">📚</div><div><div class="perk-title">Formation complète</div><div class="perk-desc">Accès à un canal Telegram privé avec guides d'installation, scripts de vente, astuces et support dédié.</div></div></div>
+        <div class="reseller-perk reveal"><div class="perk-ico">🚀</div><div><div class="perk-title">Démarrage immédiat</div><div class="perk-desc">Panel revendeur activé en 24h. Gérez vos clients, créez des comptes, suivez vos ventes en temps réel.</div></div></div>
+        <div class="reseller-perk reveal"><div class="perk-ico">🛡️</div><div><div class="perk-title">Support revendeur 24/7</div><div class="perk-desc">Canal Telegram privé exclusif. Questions, problèmes techniques, conseils — on est toujours là.</div></div></div>
+      </div>
+      <a href="https://wa.me/33669465233?text=Bonjour%20OneTV%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20programme%20revendeur%20%F0%9F%92%B0%0A%0APouvez-vous%20m%E2%80%99en%20dire%20plus%20sur%20les%20conditions%20et%20me%20donner%20acc%C3%A8s%20au%20canal%20Telegram%20priv%C3%A9%20%3F" target="_blank" class="btn btn-fill" style="width:fit-content;background:#25D366;color:#fff;font-size:.88rem;margin-top:.5rem;">💬 Devenir revendeur sur WhatsApp</a>
+    </div>
+    <div class="reseller-right">
+      <h3>Comment ça<br><em style="color:var(--orange);font-style:italic">fonctionne ?</em></h3>
+      <p class="sub">En 4 étapes simples, vous devenez un revendeur IPTV autonome et rentable.</p>
+      <div class="reseller-steps">
+        <div class="rstep reveal"><div class="rstep-num">01</div><div class="rstep-content"><div class="rstep-title">Contactez-nous sur WhatsApp</div><div class="rstep-desc">Envoyez-nous un message pour exprimer votre intérêt. On valide votre profil et on vous donne accès au canal Telegram privé.</div></div></div>
+        <div class="rstep reveal"><div class="rstep-num">02</div><div class="rstep-content"><div class="rstep-title">Accès au canal Telegram privé</div><div class="rstep-desc">Après validation, vous rejoignez le canal exclusif avec guides d'installation, scripts de vente et stratégies.</div></div></div>
+        <div class="rstep reveal"><div class="rstep-num">03</div><div class="rstep-content"><div class="rstep-title">Activez votre panel revendeur</div><div class="rstep-desc">Panel en ligne pour créer et gérer les comptes de vos clients en quelques clics.</div></div></div>
+        <div class="rstep reveal"><div class="rstep-num">04</div><div class="rstep-content"><div class="rstep-title">Vendez & encaissez</div><div class="rstep-desc">Fixez vos prix, vendez à votre réseau, encaissez directement. 100% des bénéfices pour vous.</div></div></div>
+      </div>
+      <div class="reseller-cta">
+        <div class="reseller-cta-text">
+          <div class="rc-title">Devenir revendeur OneTV</div>
+          <div class="rc-sub">Contactez-nous sur WhatsApp · Accès Telegram privé offert après validation</div>
+        </div>
+        <a href="https://wa.me/33669465233?text=Bonjour%20OneTV%2C%20je%20souhaite%20devenir%20revendeur%20!" target="_blank" class="rc-btn" style="background:var(--orange);box-shadow:0 4px 20px rgba(255,77,0,.3);">💬 Contacter sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="testimonials" id="testimonials">
+  <div class="testi-header">
+    <div class="section-num">04 — Avis clients</div>
+    <h2>Ils Regardent<br><em>Déjà</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-item reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">« Qualité 4K parfaite pour la Ligue des Champions. Zéro coupure depuis 3 mois, c'est bluffant. »</p>
+      <div class="testi-author"><div class="tav">KA</div><div><div class="tan">Karim A.</div><div class="tal">Lyon, France</div></div></div>
+    </div>
+    <div class="testi-item reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">« Testé plusieurs IPTV, aucun ne s'approche. Support répond en 10 minutes même le weekend. »</p>
+      <div class="testi-author"><div class="tav">SF</div><div><div class="tan">Sofiane F.</div><div class="tal">Bruxelles, Belgique</div></div></div>
+    </div>
+    <div class="testi-item reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">« Pris l'annuel les yeux fermés. Chaînes arabes, françaises, sport… tout y est. Meilleur achat de l'année. »</p>
+      <div class="testi-author"><div class="tav">MH</div><div><div class="tan">Mounia H.</div><div class="tal">Montréal, Canada</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="faq" id="faq">
+  <div class="faq-header">
+    <div class="faq-header-left">
+      <div class="section-num">05 — FAQ</div>
+      <h2>Questions<br><em>Fréquentes</em></h2>
+    </div>
+    <div class="faq-header-right">
+      <p class="section-body">Tout ce que vous devez savoir avant de vous lancer. Encore des questions ? WhatsApp ou Snap, on répond vite.</p>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">Comment activer mon abonnement ? <span class="faq-icon">+</span></div><div class="faq-a">Après paiement, vos identifiants arrivent en moins de 5 minutes. Un guide d'installation vous est envoyé pour chaque type d'appareil.</div></div>
+    <div class="faq-item"><div class="faq-q">Sur quels appareils puis-je regarder ? <span class="faq-icon">+</span></div><div class="faq-a">Compatible Smart TV (Samsung, LG, Sony), Android TV, Firestick, Apple TV, smartphones Android & iOS, PC, Mac, tablettes, décodeurs MAG.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment obtenir l'essai gratuit 24h ? <span class="faq-icon">+</span></div><div class="faq-a">Contactez-nous via WhatsApp ou Snapchat (OneTV59200) et demandez votre essai. C'est gratuit, sans carte bancaire, sans engagement.</div></div>
+    <div class="faq-item"><div class="faq-q">Quelle connexion internet est nécessaire ? <span class="faq-icon">+</span></div><div class="faq-a">10 Mbps pour la HD — 20 Mbps pour le Full HD — 30 Mbps pour la 4K Ultra HD.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment fonctionne le paiement ? <span class="faq-icon">+</span></div><div class="faq-a">Nous acceptons PayPal et le règlement manuel via WhatsApp. Abonnement activé immédiatement après confirmation.</div></div>
+    <div class="faq-item"><div class="faq-q">Et si je ne suis pas satisfait ? <span class="faq-icon">+</span></div><div class="faq-a">Garantie satisfait ou remboursé 7 jours, sans conditions. Contactez notre support et vous êtes remboursé intégralement.</div></div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-left">
+    <div class="section-num">06 — Démarrer</div>
+    <h2>Prêt à<br><em>Tout Regarder ?</em></h2>
+    <p>Rejoignez des milliers de clients. Activation en moins de 5 minutes, essai gratuit disponible.</p>
+  </div>
+  <div class="cta-right">
+    <button onclick="openOrder('Annuel — 12 mois','50')" class="btn btn-fill" style="font-size:.95rem">→ Commander maintenant</button>
+    <a href="https://www.snapchat.com/add/OneTV59200" target="_blank" class="btn" style="background:#FFFC00;color:#000;font-size:.95rem">👻 OneTV59200 sur Snap</a>
+    <a href="https://wa.me/33669465233?text=Essai%20gratuit%2024h%20!" target="_blank" class="btn btn-ghost" style="font-size:.95rem">💬 Essai gratuit via WhatsApp</a>
+  </div>
+</section>
+<footer>
+  <div class="f-logo">One<span>TV</span></div>
+  <ul class="f-links">
+    <li><a href="#">Conditions</a></li>
+    <li><a href="#">Confidentialité</a></li>
+    <li><a href="https://wa.me/33669465233" target="_blank">WhatsApp</a></li>
+    <li><a href="https://www.snapchat.com/add/OneTV59200" target="_blank" style="color:#FFFC00">👻 OneTV59200</a></li>
+  </ul>
+  <div class="f-copy">© 2025 OneTV — IPTV Premium</div>
+</footer>
+<a href="https://wa.me/33669465233?text=Bonjour%2C%20essai%20gratuit%20IPTV%20!" target="_blank" class="float-wa">💬</a>
+<a href="https://www.snapchat.com/add/OneTV59200" target="_blank" class="float-snap">👻</a>
+<div id="modal" style="display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:1rem;">
+  <div onclick="closeOrder()" style="position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)"></div>
+  <div class="mbox">
+    <div id="s1">
+      <div class="m-header">
+        <div class="m-title">Commander <span class="m-plan" id="mPlan"></span></div>
+        <button class="m-close" onclick="closeOrder()">✕</button>
+      </div>
+      <div class="m-body">
+        <label class="fl">Prénom & Nom *</label>
+        <input id="fName" type="text" placeholder="Jean Dupont" class="fi">
+        <label class="fl">Email *</label>
+        <input id="fEmail" type="email" placeholder="jean@email.com" class="fi">
+        <label class="fl">Appareil *</label>
+        <select id="fDevice" class="fi" style="appearance:none;cursor:pointer">
+          <option value="">— Choisissez votre appareil —</option>
+          <option>Smart TV (Samsung / LG / Sony)</option>
+          <option>Android TV / Box</option>
+          <option>Firestick / Fire TV</option>
+          <option>Apple TV</option>
+          <option>iPhone / iPad</option>
+          <option>Smartphone Android</option>
+          <option>PC / Mac</option>
+          <option>Décodeur MAG</option>
+        </select>
+        <label class="fl">Paiement *</label>
+        <div class="pay-grid">
+          <div id="pp" class="pay-opt" onclick="selPay('pp')">💳 PayPal</div>
+          <div id="wa" class="pay-opt" onclick="selPay('wa')">💬 WhatsApp</div>
+        </div>
+        <div id="err" class="err"></div>
+        <button class="m-submit" onclick="submit()">→ Confirmer la commande</button>
+        <div class="m-note">🔒 Données sécurisées — Sans engagement</div>
+      </div>
+    </div>
+    <div id="s2" style="display:none">
+      <div class="step2-inner">
+        <div class="s2-icon">✓</div>
+        <div class="s2-title">Commande reçue !</div>
+        <div class="s2-sub">Finalisez votre paiement ci-dessous.<br>Votre accès sera activé en moins de 5 minutes.</div>
+        <div id="payAct"></div>
+        <button class="s2-back" onclick="closeOrder()">← Retour au site</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cr.style.width='54px';cr.style.height='54px';cr.style.borderColor='rgba(255,77,0,.8)'});
+  el.addEventListener('mouseleave',()=>{cr.style.width='36px';cr.style.height='36px';cr.style.borderColor='rgba(242,237,230,.6)'});
+});
+function closePopup(){document.getElementById('popup').style.display='none'}
+let ps=23*3600+59*60+51;
+function tick(){
+  const h=Math.floor(ps/3600),m=Math.floor((ps%3600)/60),s=ps%60;
+  ['t-h','t-m','t-s'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String([h,m,s][i]).padStart(2,'0')});
+  if(ps>0)ps--;
+}
+tick();setInterval(tick,1000);
+function upd(){
+  const v=150+Math.floor(Math.random()*171);
+  const o=5+Math.floor(Math.random()*13);
+  const ve=document.getElementById('liveViewers'),oe=document.getElementById('liveOrders');
+  if(ve)ve.textContent=v;
+  if(oe)oe.textContent=o;
+}
+upd();setInterval(upd,7000);
+const WA='33669465233',PP='TriForce_GG';
+let cPlan='',cPrice='',cPay='';
+function openOrder(p,pr){
+  cPlan=p;cPrice=pr;cPay='';
+  document.getElementById('mPlan').textContent=p+' — '+pr+'€';
+  document.getElementById('fName').value='';
+  document.getElementById('fEmail').value='';
+  document.getElementById('fDevice').value='';
+  document.getElementById('err').style.display='none';
+  document.getElementById('s1').style.display='block';
+  document.getElementById('s2').style.display='none';
+  resetPay();
+  document.getElementById('modal').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeOrder(){document.getElementById('modal').style.display='none';document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();closePopup();}});
+function selPay(m){cPay=m;resetPay();document.getElementById(m).classList.add('on');}
+function resetPay(){['pp','wa'].forEach(m=>document.getElementById(m).classList.remove('on'))}
+function submit(){
+  const n=document.getElementById('fName').value.trim();
+  const e=document.getElementById('fEmail').value.trim();
+  const d=document.getElementById('fDevice').value;
+  if(!n){showErr('Veuillez entrer votre nom.');return;}
+  if(!e||!e.includes('@')){showErr('Email invalide.');return;}
+  if(!d){showErr('Veuillez choisir votre appareil.');return;}
+  if(!cPay){showErr('Veuillez choisir un mode de paiement.');return;}
+  document.getElementById('err').style.display='none';
+  const msg=encodeURIComponent(`Nouvelle commande OneTV\n\nNom : ${n}\nEmail : ${e}\nOffre : ${cPlan} — ${cPrice}€\nAppareil : ${d}\nPaiement : ${cPay==='pp'?'PayPal':'WhatsApp'}`);
+  document.getElementById('s1').style.display='none';
+  document.getElementById('s2').style.display='block';
+  const div=document.getElementById('payAct');
+  if(cPay==='pp'){
+    div.innerHTML=`<a href="https://www.paypal.com/paypalme/${PP}/${cPrice}EUR" target="_blank" style="display:block;width:100%;background:#003087;color:#fff;padding:1rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;margin-bottom:.7rem;">→ Payer ${cPrice}€ via PayPal</a><a href="https://wa.me/${WA}?text=${msg}" target="_blank" style="display:block;width:100%;background:#25D366;color:#fff;padding:.9rem;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;">💬 Confirmer sur WhatsApp</a>`;
+  } else {
+    div.innerHTML=`<a href="https://wa.me/${WA}?text=${msg}" target="_blank" style="display:block;width:100%;background:#25D366;color:#fff;padding:1rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;">💬 Finaliser sur WhatsApp</a>`;
+  }
+}
+function showErr(msg){const e=document.getElementById('err');e.textContent=msg;e.style.display='block'}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement,was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
